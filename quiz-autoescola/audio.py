@@ -1,13 +1,11 @@
-"""Gera a narração, os tempos e a mixagem. Uso: audio.py <voz.onnx> <pasta_de_trabalho>"""
+"""Gera a narração, os tempos e a mixagem. Uso: audio.py <kokoro.onnx> <vozes.bin> <pasta_de_trabalho>"""
 import json,sys,os,wave
 import numpy as np
-from piper_tts import PiperVoice, SynthesisConfig
-R=44100; voz=PiperVoice.load(sys.argv[1]); W=sys.argv[2]; os.makedirs(W,exist_ok=True)
+from kokoro_onnx import Kokoro
+R=44100; voz=Kokoro(sys.argv[1],sys.argv[2]); W=sys.argv[3]; os.makedirs(W,exist_ok=True)
 ESPERA=5
 def fala(t):
-    t=t.replace("Letra C.","Letra cê:").replace("Letra A.","Letra á:").replace("Letra B.","Letra bê:")
-    c=list(voz.synthesize(t,SynthesisConfig(length_scale=1.14, noise_scale=.4, noise_w_scale=.2)))
-    x=np.concatenate([a.audio_float_array for a in c]); sr=c[0].sample_rate
+    x,sr=voz.create(t.replace('CNH','carteira'),voice='pf_dora',speed=1.03,lang='pt-br')
     i=np.where(abs(x)>.012)[0]; x=x[max(0,i[0]-400):i[-1]+1500]
     y=np.interp(np.arange(int(len(x)*R/sr))*sr/R,np.arange(len(x)),x)
     return y/abs(y).max()*.8
@@ -17,12 +15,12 @@ def sopro():
 for d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'quiz.json'))):
     ev=[]; t=.1; a=fala(d['fala']); ev.append((t,a)); t+=len(a)/R+.25; qs=[]
     for q in d['q']:
-        ini=t; ev.append((t,sopro())); f=t+.4; a=fala(q['p'].replace('CNH','carteira')); ev.append((f,a)); fim=f+len(a)/R+.1; rev=fim+ESPERA
+        ini=t; ev.append((t,sopro())); f=t+.4; a=fala(q['p']); ev.append((f,a)); fim=f+len(a)/R+.1; rev=fim+ESPERA
         for k in range(ESPERA): ev.append((fim+k,tom(1100 if k<ESPERA-2 else 1500,.09,60,.3)))
         for j,h in enumerate((784,988,1319)): ev.append((rev+j*.07,tom(h,.7,6,.16)))
         a=fala(q['r']); ev.append((rev+.3,a)); t=rev+.3+max(len(a)/R+.6,2.4)
         qs.append(dict(ini=ini,fala=f,fim=fim,rev=rev))
-    fimv=t; ev.append((t,sopro())); a=fala('Quantas você acertou? Comenta sua nota!'); ev.append((t+.4,a)); total=t+max(4.2,len(a)/R+1)
+    fimv=t; ev.append((t,sopro())); a=fala('E aí, quantas você acertou? Comenta a sua nota!'); ev.append((t+.4,a)); total=t+max(4.2,len(a)/R+1)
     d['tm']=dict(q=qs,fim=fimv,total=total); N=int(total*R); m=np.zeros(N+R*2)
     # trilha original: dedilhado simples e baixo volume
     ac=[(262,330,392,523),(220,262,330,440),(175,220,262,349),(196,247,294,392)]; s=0
