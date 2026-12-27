@@ -1,0 +1,20 @@
+[
+{"id":"1-placas","tema":"Placas de trânsito","cor":"#F6B800","tinta":"#17181A","titulo":["Você","conhece","estas","placas?"],"capa":"r2","fala":"Você conhece estas placas? Vamos lá!",
+"q":[
+{"p":"O que esta placa significa?","fig":"r2","o":["Parada obrigatória","Dê a preferência","Área de perigo"],"c":1,"r":"Letra B. Dê a preferência.","n":"Reduza e deixe o outro passar!"},
+{"p":"E esta placa, o que proíbe?","fig":"r6c","o":["Parar e estacionar","Apenas estacionar","Entrar com caminhão"],"c":0,"r":"Letra A. Não pode parar, nem estacionar.","n":"Dois riscos: nem parar pode!"},
+{"p":"O que esta placa indica?","fig":"r3","o":["Siga em frente","Proibido ultrapassar","Sentido proibido"],"c":2,"r":"Letra C. Sentido proibido.","n":"Não entre nessa direção!"},
+{"p":"Esta placa amarela avisa o quê?","fig":"a18","o":["Depressão na pista","Lombada à frente","Ponte estreita"],"c":1,"r":"Letra B. Lombada à frente.","n":"Diminua antes de chegar nela!"}]},
+{"id":"2-regras","tema":"Regras de circulação","cor":"#1F6FD6","tinta":"#FFFFFF","titulo":["Você","passaria","na prova","teórica?"],"capa":"semaforo","fala":"Você passaria na prova teórica? Vamos lá!",
+"q":[
+{"p":"Qual é a velocidade máxima em via local sem sinalização?","fig":"vel","o":["30 km/h","40 km/h","60 km/h"],"c":0,"r":"Letra A. Trinta quilômetros por hora.","n":"Art. 61 do Código de Trânsito"},
+{"p":"Qual é a distância lateral mínima ao ultrapassar um ciclista?","fig":"bici","o":["50 centímetros","1 metro","1,5 metro"],"c":2,"r":"Letra C. Um metro e meio.","n":"Art. 201 do Código de Trânsito"},
+{"p":"O semáforo ficou amarelo. O que você faz?","fig":"semaforo","o":["Acelera para passar","Para, se for seguro","Buzina e segue"],"c":1,"r":"Letra B. Pare, se der para parar com segurança.","n":"Amarelo é atenção, não pressa!"},
+{"p":"Cruzamento sem sinalização: quem passa primeiro?","fig":"cruz","o":["Quem vem pela direita","Quem vem pela esquerda","Quem está mais rápido"],"c":0,"r":"Letra A. Quem vem pela direita.","n":"Art. 29 do Código de Trânsito"}]},
+{"id":"3-infracoes","tema":"Infrações e pontos","cor":"#D9291C","tinta":"#FFFFFF","titulo":["Quantos","pontos","vão para","a CNH?"],"capa":"cel","fala":"Quantos pontos vão para a carteira? Vamos lá!",
+"q":[
+{"p":"Dirigir com o braço para fora é que tipo de infração?","fig":"braco","o":["Leve: 3 pontos","Média: 4 pontos","Não é infração"],"c":1,"r":"Letra B. Infração média, quatro pontos.","n":"Art. 252 do Código de Trânsito"},
+{"p":"Dirigir sem cinto de segurança é que tipo de infração?","fig":"cinto","o":["Leve: 3 pontos","Média: 4 pontos","Grave: 5 pontos"],"c":2,"r":"Letra C. Infração grave, cinco pontos.","n":"Art. 167 do Código de Trânsito"},
+{"p":"Dirigir segurando o celular é que tipo de infração?","fig":"cel","o":["Gravíssima: 7 pontos","Grave: 5 pontos","Média: 4 pontos"],"c":0,"r":"Letra A. Infração gravíssima, sete pontos.","n":"Art. 252 do Código de Trânsito"},
+{"p":"Recusou o bafômetro. Por quanto tempo a CNH fica suspensa?","fig":"bafo","o":["3 meses","12 meses","Não suspende"],"c":1,"r":"Letra B. Doze meses, além da multa.","n":"Art. 165-A do Código de Trânsito"}]}
+]

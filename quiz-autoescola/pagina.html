@@ -1,0 +1,74 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:B;font-weight:500;src:url(fontes/barlow-latin-500-normal.woff2)}
+@font-face{font-family:B;font-weight:700;src:url(fontes/barlow-latin-700-normal.woff2)}
+@font-face{font-family:C;src:url(fontes/barlow-semi-condensed-latin-800-normal.woff2)}
+@font-face{font-family:K;src:url(fontes/kalam-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#3b3f45;font-family:B;color:#17181A}
+.pg{position:absolute;inset:0;background:#F5F4EF;transform-origin:0 100%;box-shadow:0 0 60px #0007;overflow:hidden}
+.pg>*{position:absolute}
+.furos{left:26px;top:0;width:34px;height:1920px;background:radial-gradient(circle,#3b3f45 15px,#0000 16px) 0 40px/34px 120px}
+.faixa{left:84px;right:0;top:0;height:200px;background:var(--cor)}
+.cab{left:110px;right:120px;top:222px;display:flex;justify-content:space-between;font:700 34px B;padding-bottom:12px;border-bottom:4px solid #17181A}
+.perg{left:110px;width:850px;top:300px;font:700 64px/1.12 B;height:230px;text-wrap:balance;display:flex;align-items:center}
+.perg span span{background:linear-gradient(#FFE45C,#FFE45C) no-repeat 0 60%/var(--w,0%) 78%}
+.fig{left:300px;top:555px;width:480px;height:440px}
+.ops{left:110px;top:1025px;width:850px}
+.op{position:relative;height:122px;display:flex;align-items:center;gap:30px;font:500 54px B;border-bottom:2px solid #17181A33}
+.op b{width:74px;height:74px;border:5px solid #17181A;border-radius:50%;display:grid;place-items:center;font:42px C}
+.op svg{position:absolute;left:-26px;top:-4px;overflow:visible}
+.pista{left:110px;top:1430px;width:850px;height:110px;background:#33363b;border-radius:14px}
+.nota{left:110px;width:850px;top:1435px;font:700 58px/1.2 K;color:#1746b5;text-align:center;white-space:nowrap}
+.capa{background:var(--cor);color:var(--tinta)}
+.capa h1{left:110px;top:300px;font:178px/.92 C;letter-spacing:-3px}
+.capa h1 div{white-space:nowrap}
+.capa .fig{left:410px;top:1020px;width:560px;height:520px}
+.capa .t{left:110px;top:222px;font:700 40px B}
+.gab{left:110px;top:720px;width:850px}
+.gab div{display:flex;gap:36px;align-items:center;height:150px;border-bottom:2px solid #17181A33;font:500 48px B}
+.gab b{font:84px C;min-width:150px}.gab i{font:700 88px K;color:#1746b5;min-width:70px}
+</style><body><script>
+const T='#17181A',V='#D9291C',W='#fff',Y='#F6B800';
+const sv=s=>`<svg viewBox="0 0 480 440" width="100%" height="100%" style="overflow:visible">${s}</svg>`;
+const tx=(x,y,s,f,c=T,e='')=>`<text x="${x}" y="${y}" font-family="C" font-size="${f}" fill="${c}" text-anchor="middle" ${e}>${s}</text>`;
+const disco=(m)=>`<circle cx="240" cy="220" r="205" fill="${W}" stroke="${T}" stroke-width="3"/><circle cx="240" cy="220" r="180" fill="${W}" stroke="${V}" stroke-width="42"/>${m}`;
+const risco=(a)=>`<path d="${a?'M117 97L363 343':'M363 97L117 343'}" stroke="${V}" stroke-width="26"/>`;
+// carro visto de cima, apontando para cima, centrado em 0,0
+const carro=(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-36" y="-68" width="72" height="136" rx="20" fill="${c}"/><path d="M-27-34Q0-48 27-34L22-8H-22Z" fill="#cfe3ee"/><path d="M-22 38H22L26 54Q0 62-26 54Z" fill="#cfe3ee"/><rect x="-30" y="-66" width="16" height="9" rx="4" fill="#fff6b8"/><rect x="14" y="-66" width="16" height="9" rx="4" fill="#fff6b8"/></g>`;
+const F={
+r2:()=>`<path d="M22 40H458L240 420Z" fill="${W}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M72 68H408L240 362Z" fill="${W}" stroke="${V}" stroke-width="44" stroke-linejoin="round"/>`,
+r6c:()=>disco(tx(240,322,'E',285,T,'textLength="170" lengthAdjust="spacingAndGlyphs"')+risco(1)+risco(0)),
+r3:()=>disco(`<path d="M218 335V190H172L240 100L308 190H262V335Z" fill="${T}"/>`+risco(1)),
+a18:()=>`<rect x="82" y="62" width="316" height="316" rx="22" transform="rotate(45 240 220)" fill="${Y}" stroke="${T}" stroke-width="3"/><rect x="98" y="78" width="284" height="284" rx="14" transform="rotate(45 240 220)" fill="none" stroke="${T}" stroke-width="9"/><path d="M120 262H172Q240 130 308 262H360V286H120Z" fill="${T}"/>`,
+vel:(t,k)=>disco(k?tx(240,262,'30',170)+tx(240,322,'km/h',56):tx(240,300,'?',230)),
+bici:(t,k)=>`<rect x="0" y="0" width="480" height="440" rx="14" fill="#4a4e55"/><path d="M20 0V440" stroke="#fff" stroke-width="8"/><path d="M462 0V440" stroke="${Y}" stroke-width="8" stroke-dasharray="50 34"/>
+<g transform="translate(370 ${250-20*Math.sin(t)}) scale(1.25)">${carro(0,0,0,V)}</g>
+<g transform="translate(95 ${235-14*Math.sin(t+1)})"><rect x="-6" y="-80" width="12" height="54" rx="6" fill="${T}"/><rect x="-6" y="26" width="12" height="54" rx="6" fill="${T}"/><path d="M0-40V40M-32-34H32" stroke="#e8e8e8" stroke-width="7"/><ellipse cy="6" rx="26" ry="32" fill="#2b8a4b"/><path d="M-20-8L-29-33M20-8L29-33" stroke="#e7b48c" stroke-width="10" stroke-linecap="round"/><circle cy="-10" r="17" fill="${Y}"/></g>
+<path d="M136 90H316M136 72V108M316 72V108" stroke="#fff" stroke-width="7"/>${tx(226,70,k?'1,5 m':'? m',62,'#fff')}`,
+semaforo:(t)=>`<rect x="222" y="380" width="36" height="80" fill="#55595f"/><rect x="150" y="0" width="180" height="400" rx="34" fill="${T}" stroke="#fff" stroke-width="5"/><circle cx="240" cy="78" r="48" fill="#4b1a17"/><circle cx="240" cy="200" r="${62+5*Math.sin(t*6)}" fill="${Y}" opacity=".35"/><circle cx="240" cy="200" r="50" fill="#FFC71F"/><circle cx="240" cy="322" r="48" fill="#143c23"/>`,
+cruz:(t,k)=>{let m=k?Math.min(1,k/1.4):0;m=m*m*(3-2*m);return `<clipPath id="cl"><rect width="480" height="440" rx="14"/></clipPath><g clip-path="url(#cl)"><rect width="480" height="440" fill="#7fae7a"/><path d="M160 0H320V440H160ZM0 140H480V300H0Z" fill="#4a4e55"/><path d="M240 0V130M240 310V440M0 220H150M330 220H480" stroke="${Y}" stroke-width="6" stroke-dasharray="26 18"/>${carro(280,366,0,'#1F6FD6')}${carro(400-m*480,180,-90,V)}</g>${tx(280,392,'você',30,'#fff')}`},
+braco:(t)=>`<g transform="translate(0 ${3*Math.sin(t*9)})"><path d="M20 300Q20 220 96 208L160 118Q172 100 200 100H330Q354 100 368 120L416 208Q462 216 462 262V306Q462 322 446 322H36Q20 322 20 306Z" fill="${V}"/><path d="M136 204L184 134H262V204ZM282 134H336L380 204H282Z" fill="#cfe3ee"/><circle cx="222" cy="170" r="24" fill="#c98f66"/><path d="M200 162Q222 130 246 162Z" fill="${T}"/><path d="M212 204Q196 236 ${166+8*Math.sin(t*5)} 258" stroke="#fff" stroke-width="28" fill="none"/><path d="M194 236Q186 252 ${162+8*Math.sin(t*5)} 268" stroke="#c98f66" stroke-width="24" fill="none" stroke-linecap="round"/></g><circle cx="118" cy="322" r="46" fill="${T}"/><circle cx="118" cy="322" r="20" fill="#bbb"/><circle cx="366" cy="322" r="46" fill="${T}"/><circle cx="366" cy="322" r="20" fill="#bbb"/>`,
+cinto:(t,k)=>`<rect x="110" y="60" width="260" height="380" rx="50" fill="#6b7078"/><rect x="170" y="0" width="140" height="90" rx="30" fill="#565a61"/><path d="M130 440V280Q130 190 240 190T350 280V440Z" fill="#1F6FD6"/><rect x="212" y="150" width="56" height="60" fill="#c98f66"/><circle cx="240" cy="110" r="62" fill="#d9a47c"/><path d="M176 108Q176 36 240 36T304 108Q270 74 176 108Z" fill="${T}"/><path d="M216 114V122M264 114V122" stroke="${T}" stroke-width="9" stroke-linecap="round"/><path d="M220 ${k?140:146}Q240 ${k?156:138} 260 ${k?140:146}" stroke="${T}" stroke-width="6" fill="none"/>${k?`<path d="M340 190L142 430" stroke="${T}" stroke-width="34" stroke-dasharray="320" stroke-dashoffset="${320*(1-Math.min(1,k/.6))}"/>`:tx(420,190+8*Math.sin(t*4),'?',150,V)}`,
+cel:(t)=>`<g transform="rotate(${8+3*Math.sin(t*14)*(Math.sin(t*2)>0)} 240 220)"><rect x="130" y="0" width="220" height="430" rx="36" fill="${T}" stroke="#fff" stroke-width="5"/><rect x="148" y="44" width="184" height="336" rx="10" fill="#dfeaf2"/><rect x="164" y="70" width="130" height="58" rx="18" fill="#fff"/><rect x="186" y="146" width="130" height="58" rx="18" fill="#8fd6a4"/><rect x="164" y="222" width="110" height="58" rx="18" fill="#fff"/>${[0,1,2].map(i=>`<circle cx="${190+i*28}" cy="${251-7*Math.max(0,Math.sin(t*6-i))}" r="8" fill="#889"/>`).join('')}</g>`,
+bafo:(t,k)=>`<rect x="212" y="0" width="56" height="70" rx="10" fill="#e8e8e8" stroke="${T}" stroke-width="5"/><rect x="120" y="60" width="240" height="370" rx="40" fill="${Y}" stroke="${T}" stroke-width="6"/><rect x="152" y="100" width="176" height="124" rx="12" fill="#1c2b22"/>${tx(240,184,k?'RECUSA':'0,'+String(Math.floor(t*9)%100).padStart(2,'0'),k?44:76,'#7CF29B')}<circle cx="240" cy="306" r="46" fill="${V}" stroke="${T}" stroke-width="6"/><path d="M180 390H300" stroke="${T}" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 24"/>`
+};
+let D;const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3);
+const L='ABC';
+function questao(i,t){const q=D.q[i],s=D.tm.q[i],r=t-s.rev,k=r>0?r:0,ini=t-s.ini;
+ const w=q.p.split(' '),sw=cl((t-s.fala)/(s.fim-s.fala))*w.length;
+ const falta=s.rev-t,cont=t>=s.fim&&r<0,p=cl((t-s.fim)/(s.rev-s.fim));
+ const n=Math.ceil(falta),pul=1+.25*Math.max(0,1-(n-falta)*4);
+ return `<div class="furos"></div><div class="faixa"></div><div class="cab"><span>${D.tema}</span><span>Questão ${i+1} de ${D.q.length}</span></div>
+ <div class="perg"><span>${w.map((x,j)=>`<span style="--w:${100*cl(sw-j)}%">${x}${j<w.length-1?' ':''}</span>`).join('')}</span></div>
+ <div class="fig" style="transform:scale(${1+.02*Math.sin(t*2.2)+(k?.07*Math.exp(-k*4)*Math.sin(k*18):0)})">${sv(F[q.fig](t,k))}</div>
+ <div class="ops">${q.o.map((o,j)=>{const a=ez((ini-.25-j*.13)/.35),ok=j==q.c;return `<div class="op" style="opacity:${a*(k&&!ok?1-.68*cl(k/.3):1)};transform:translateX(${(1-a)*60}px);${ok&&k?'font-weight:700':''}"><b style="${ok&&k?`background:${T};color:#fff`:''}">${L[j]}</b>${o}${ok&&k?`<svg width="900" height="130"><path d="M120 18C330-14 850-8 872 62C884 128 420 138 170 126C-20 116-22 44 90 18C160 4 260 2 330 6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-ez(k/.55)}" fill="none" stroke="#1746b5" stroke-width="9" stroke-linecap="round"/></svg>`:''}</div>`}).join('')}</div>
+ ${k?`<div class="nota" style="clip-path:inset(-20px ${100-100*cl((k-.5)/.9)}% -20px 0);transform:rotate(-1.5deg)">${q.n}</div>`:
+ `<div class="pista"><svg width="850" height="110" style="overflow:visible"><path d="M30 55H700" stroke="${Y}" stroke-width="7" stroke-dasharray="44 30"/>${[0,1,2,3,4,5,6,7].map(a=>`<rect x="${722+(a%2)*15}" y="${7+Math.floor(a/2)*24}" width="15" height="24" fill="${(a%2+Math.floor(a/2))%2?'#111':'#fff'}"/>`).join('')}<g transform="translate(${70+p*600} 55) scale(.72)">${carro(0,0,90,V)}</g>
+ <g transform="translate(804 55) scale(${cont?pul:1})">${tx(0,28,cont?n:5,82,'#fff')}</g></svg></div>`}`}
+function capa(t){return `<div class="t">Simulado · ${D.tema}</div><h1>${D.titulo.map((x,j)=>`<div style="transform:translateY(${(1-ez((t+.25-j*.1)/.35))*50}px);opacity:${.25+.75*ez((t+.25-j*.1)/.35)}">${x}</div>`).join('')}</h1><div class="fig" style="transform:rotate(${-6+5*Math.sin(t*3)}deg) scale(${.9+.1*ez(t/.5)})">${sv(F[D.capa](t,0))}</div>`}
+function fim(t){const k=t-D.tm.fim;return `<div class="furos"></div><div class="faixa"></div><div class="cab"><span>${D.tema}</span><span>Gabarito</span></div><div class="perg" style="top:350px;font:120px/1 C;height:300px">Quantas você acertou?</div><div class="gab">${D.q.map((q,i)=>`<div><b>${i+1}.</b><i style="transform:scale(${ez((k-.4-i*.3)/.25)})">${L[q.c]}</i><span style="opacity:${ez((k-.4-i*.3)/.25)}">${q.o[q.c]}</span></div>`).join('')}</div><div class="nota" style="top:1400px;font-size:76px;transform:rotate(-2deg) scale(${ez((k-1.7)/.3)*(1+.03*Math.sin(k*6))})">Comenta sua nota!</div>`}
+window.load=d=>{D=d;document.body.style.setProperty('--cor',d.cor);document.body.style.setProperty('--tinta',d.tinta);return Promise.all(['500 9px B','700 9px B','9px C','9px K'].map(f=>document.fonts.load(f)))};
+window.draw=t=>{const c=[0,...D.tm.q.map(x=>x.ini),D.tm.fim];let i=c.length-1;while(t<c[i])i--;
+ const pg=(i,t,s='')=>`<div class="pg ${i?'':'capa'}" style="${s}">${i==0?capa(t):i==c.length-1?fim(t):questao(i-1,t)}</div>`;
+ let h=pg(i,t);const u=(t-c[i])/.45;if(i&&u<1){const e=u*u*(3-2*u);h+=pg(i-1,c[i]-.001,`transform:translate(${-1250*e}px,${-60*e}px) rotate(${-14*e}deg)`)}
+ document.body.innerHTML=h};
+</script>
